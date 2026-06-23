@@ -1,8 +1,23 @@
+/**
+ * main.ts
+ *
+ * Bootstraps Vuetify and other plugins then mounts the App`
+ */
+
+// Composables
 import { createApp } from 'vue'
-import { createVuetify } from 'vuetify'
-import 'vuetify/styles'
+
+// Plugins
+import { registerPlugins } from '@/plugins'
+
+// Components
 import App from './App.vue'
 
-const vuetify = createVuetify()
+// Styles
+import 'unfonts.css'
 
-createApp(App).use(vuetify).mount('#app')
+const app = createApp(App)
+
+registerPlugins(app)
+
+app.mount('#app')
