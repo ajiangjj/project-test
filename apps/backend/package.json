@@ -4,15 +4,24 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "npm run build && node dist/server.js"
+    "start": "npm run start:all",
+    "start:gateway": "npm run build && node dist/gateway/index.js",
+    "start:auth": "npm run build && node dist/services/auth/index.js",
+    "start:player": "npm run build && node dist/services/player/index.js",
+    "start:match": "npm run build && node dist/services/match/index.js",
+    "start:economy": "npm run build && node dist/services/economy/index.js",
+    "start:all": "npm run build && concurrently -n auth,player,match,economy,gateway \"node dist/services/auth/index.js\" \"node dist/services/player/index.js\" \"node dist/services/match/index.js\" \"node dist/services/economy/index.js\" \"node dist/gateway/index.js\""
   },
   "dependencies": {
+    "amqplib": "^0.10.8",
     "sqlite3": "^5.1.7",
     "ws": "^8.21.0"
   },
   "devDependencies": {
-    "@types/node": "^24.10.1",
+    "@types/node": "^24.13.2",
     "@types/ws": "^8.18.1",
+    "@types/amqplib": "^0.10.8",
+    "concurrently": "^9.2.1",
     "typescript": "^5.9.3"
   }
 }
